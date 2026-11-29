@@ -1,25 +1,28 @@
-# LDTS - SuperSnake
+# SuperSnake
 
-SuperSnake is an exciting game inspired by the very well known Snake Game.Whether you're a fan of the classic Snake experience
-or seeking a more challenging adventure, this game has it all.
+A Java Snake game with two modes. Classic focuses on survival and collecting apples. Adventure adds obstacles and items that change the board or your score.
 
-![SuperSnakeClassic](docs/gifSuperSnake/SuperSnakeClassic.gif)
-![SuperSnakeAdventure](docs/gifSuperSnake/SuperSnakeAdventure.gif)
+**Team** · Adriana Almeida, Gonçalo Carvalho, and Lucas Alfonsi.
 
-This project was developed by Adriana Almeida (up202109752@up.pt), Gonçalo Carvalho (up202204873@up.pt) and Lucas Alfonsi (up202207410@up.pt) for LDTS 2023/24.
+## Key Features
 
-## IMPLEMENTED FEATURES
+- **Classic and Adventure modes** share the movement loop. In Adventure, each apple adds obstacles, power-ups clear the arena, and power-downs reduce the score.
+- **State-based design** gives the main menu, both game modes, and the game-over menu separate logic. The project uses MVC to split game state, input, and rendering.
+- **Automated tests** cover game behaviour. The repository also includes the original coverage and mutation-testing screenshots.
 
-- Moving - The snake moves by itself at a defined speed.
-- Apples - There is at all times an apple represented by the character ‘A’, that once eaten increments the size of the snake.
-- Obstacles - Represented by the character ‘#’, in the adventure mode the number of obstacles is initially zero and increases by two every time an Apple is eaten by the snake.
-- Power-Ups - Represented by the character ‘U’, in the adventure mode. A new power up spawns after 5 apples are eaten if there isn´t already one power up in the game, power ups clear all the obstacles in the arena.
-- Power-Downs - Represented by the character ‘D’, in the adventure mode. A new power down spawns after a power up is eaten, power downs decrease the score by 500.
-- Score - The score is incremented every time and apple is eaten and in the adventure mode it decreases every time a power-down is eaten.
-- Game Over - The game ends if the snake collides with one obstacle, with the arena limits, or with its own body.
-- Game Over menu - The game over menu allows the player to choose between starting a new game (retry), returning to the main menu or exiting the game.
-- Menu - The game starts with a menu that allows the player to choose between the classic and the adventure mode.
+![Classic mode](docs/gifSuperSnake/SuperSnakeClassic.gif)
+![Adventure mode](docs/gifSuperSnake/SuperSnakeAdventure.gif)
 
+## Run locally
+
+Use JDK 17 and the included Gradle wrapper. From the repository root:
+
+```bash
+bash gradlew run
+bash gradlew test
+```
+
+Use the arrow keys to steer and navigate menus. Press **Enter** to select and **Q** to leave a game.
 
 ## Design Patterns
 To answer the requirements of this project, the following design patterns were implemented:
@@ -33,7 +36,7 @@ Implementation:
 
 Implemented files in folders:
  - [Model](src/main/java/org/example/snake/model)
- - [View](src/main/java/org/example/snake/view)
+ - [View](src/main/java/org/example/snake/viewer)
  - [Controller](src/main/java/org/example/snake/controller)
 
 
